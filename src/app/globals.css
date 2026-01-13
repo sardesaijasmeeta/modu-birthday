@@ -1,10 +1,17 @@
 @import "tailwindcss";
 
+/* 🌤️ SKY BLUE THEME VARIABLES */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: linear-gradient(
+    to bottom,
+    #eaf6ff,
+    #f5fbff,
+    #ffffff
+  );
+  --foreground: #0f172a; /* deep blue-gray text */
 }
 
+/* Tailwind theme bridge */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -12,10 +19,11 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Dark mode (we keep it neutral, not priority right now) */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #020617;
+    --foreground: #e5e7eb;
   }
 }
 
@@ -23,4 +31,49 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ☁️ FLOATING ANIMATION (will be reused for clouds next) */
+@keyframes float {
+  0% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
+
+.animate-float {
+  animation: float 12s linear infinite;
+}
+/* 🔥 FORCE SKY THEME OVERRIDE (temporary, time-saving) */
+main {
+  background: linear-gradient(
+    to bottom,
+    #87CEEB,
+    #9ad8f3,
+    #e6f6ff
+  ) !important;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 1.2s ease forwards;
 }
